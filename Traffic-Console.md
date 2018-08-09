@@ -1,4 +1,10 @@
 # Traffic Console 
+[Project](https://github.com/lab9k/Trafficdata/tree/master/TrafficConsole)
+
+Import and transformation tasks can be executed using task definitions in a configuration file.
+
+## Execution when build
+_dotnet TrafficConsole.dll [configFile]_
 
 ## Configuration file
 
@@ -55,7 +61,7 @@ The configuration file consists of a json array defining a list of jobs to proce
   }
 ```
 
-** Example: Import and process data from segment B_OW and B_WO for Januari 2018**
+**Example: Import and process data from segment B_OW and B_WO for Januari 2018**
 ```json
 [{
 		"Type": "Import",
@@ -64,7 +70,6 @@ The configuration file consists of a json array defining a list of jobs to proce
 			"AccountName": "MyStorageAccountName",
 			"Key": "MyStorageAccountKey",
 			"Container": "MyStorageAccountContainer",
-			"Collection": "mbdvoiot-cdb-blobimports",
 			"Path": ["BeMobile/2018_01/Reistijden/B_OW",
 				"BeMobile/2018_01/Reistijden/B_WO"
 			]
@@ -72,8 +77,8 @@ The configuration file consists of a json array defining a list of jobs to proce
 		"Output": {
 			"URL": "MyCosmosDBEndpoint",
 			"Key": "MyCosmosDbWriteKey",
-			"Database": "MyCosmosDBSQLAPIDatabase",
-			"Collection": "MyCosmosDBCollection"
+			"Database": "Database1",
+			"Collection": "Collection1"
 		}
 	},
 	{
@@ -83,14 +88,14 @@ The configuration file consists of a json array defining a list of jobs to proce
 			"URL": "MyCosmosDBEndpoint",
 			"Key": "MyCosmosDbWriteKey",
 			"Database": "MyCosmosDBSQLAPIDatabase",
-			"Collection": "MyCosmosDBCollection",
-			"StaticCollection": "MyCosmosDBCollectionContainingStaticData"
+			"Collection": "Database1",
+			"StaticCollection": "Collection1"
 		},
 		"Output": {
 			"URL": "MyCosmosDBEndpoint",
 			"Key": "MyCosmosDbWriteKey",
 			"Database": "MyCosmosDBSQLAPIDatabase",
-			"Collection": "MyCosmosDBCollection"
+			"Collection": "MyCosmosDBOutputCollection"
 		},
 		"Segments": [
 			"B_OW",
@@ -100,3 +105,5 @@ The configuration file consists of a json array defining a list of jobs to proce
 ]
 
 ```
+
+Note: Processing static Be-Mobile data broke when Google changed its API model. The processed static data for Be-Mobile can be found [here](https://raw.githubusercontent.com/lab9k/Trafficdata/master/BEM_STAT_Processed.json) and should be imported in a CosmosDb collection.
